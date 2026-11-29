@@ -6,6 +6,7 @@ Shared GitHub Actions steps for Alex's repos, so the repo-conventions checks hav
 
 - `gitleaks/`: composite action. Installs the pinned gitleaks release, checks its checksum, and scans the full history with findings redacted. `install.sh` also works on a laptop.
 - `pins/lint/`: pinned actionlint and ShellCheck for this repo's own CI.
+- `docs/use-cases.md`: what this repo must keep doing, each use case with the check that proves it.
 
 ## Use
 
