@@ -1,0 +1,15 @@
+name: Gitleaks history scan
+description: Install the pinned gitleaks release (checksum-verified) and scan the full git history, findings redacted.
+
+# The caller must check out with `fetch-depth: 0`, or the scan sees only the tip commit.
+
+runs:
+  using: composite
+  steps:
+    - name: Install gitleaks
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/install.sh" "$RUNNER_TEMP/bin"'
+
+    - name: Scan the history
+      shell: bash
+      run: '"$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner'

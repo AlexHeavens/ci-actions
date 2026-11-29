@@ -1,0 +1,28 @@
+# Dependabot opens a PR when a pinned version has a new release. Callers pin this repo by
+# commit SHA, so a bump here reaches them as their own Dependabot PR.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    assignees:
+      - AlexHeavens
+  - package-ecosystem: docker
+    directory: /gitleaks
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    assignees:
+      - AlexHeavens
+  - package-ecosystem: pip
+    directory: /pins/lint
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    assignees:
+      - AlexHeavens
