@@ -1,0 +1,12 @@
+name: Repo conventions check
+description: Check the workflows, skills and [[links]] of the checked-out repo against the mechanical rules of repo-conventions.
+
+# The caller must check out the repo first. The check reads the working tree only. See
+# check-conventions.py for the rules.
+
+runs:
+  using: composite
+  steps:
+    - name: Check the repo conventions
+      shell: bash
+      run: python3 -I "$GITHUB_ACTION_PATH/check-conventions.py" "$GITHUB_WORKSPACE"

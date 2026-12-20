@@ -36,3 +36,11 @@ jobs:
         run: |
           actionlint
           git ls-files -z '*.sh' .githooks | xargs --null shellcheck
+          ruff check conventions
+          mypy conventions
+
+      - name: Test the conventions check and run it on this repo
+        run: python3 -m unittest conventions/test_check_conventions.py
+
+      - name: Check this repo's conventions
+        uses: ./conventions
