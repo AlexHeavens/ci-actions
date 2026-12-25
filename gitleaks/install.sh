@@ -22,8 +22,8 @@ base="https://github.com/gitleaks/gitleaks/releases/download/v${version}"
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
-curl --fail --silent --show-error --location --output "$workdir/$archive" "$base/$archive"
-curl --fail --silent --show-error --location --output "$workdir/checksums.txt" "$base/gitleaks_${version}_checksums.txt"
+curl --retry 5 --fail --silent --show-error --location --output "$workdir/$archive" "$base/$archive"
+curl --retry 5 --fail --silent --show-error --location --output "$workdir/checksums.txt" "$base/gitleaks_${version}_checksums.txt"
 (cd "$workdir" && grep " ${archive}\$" checksums.txt | { sha256sum --check - 2>/dev/null || shasum --algorithm 256 --check -; })
 tar --extract --gzip --file "$workdir/$archive" --directory "$workdir" gitleaks
 mkdir -p "$DEST"
