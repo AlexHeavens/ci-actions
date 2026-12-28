@@ -103,6 +103,10 @@ class WorkflowRules(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("timeout-minutes", errors[0])
 
+    def test_reusable_workflow_call_needs_no_timeout(self) -> None:
+        call = GOOD_WORKFLOW + "  call:\n    uses: ./.github/workflows/other.yml\n"
+        self.assertEqual(workflow_errors(call), [])
+
 
 class SkillRules(unittest.TestCase):
     def test_good_skill_passes(self) -> None:

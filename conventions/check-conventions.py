@@ -6,7 +6,7 @@ Usage: check-conventions.py [REPO_ROOT]    (default: the current directory)
 Errors (exit 1):
   * a workflow action not pinned to a full 40-hex commit SHA;
   * a workflow without top-level `permissions` or `concurrency`, or a job without
-    `timeout-minutes`;
+    `timeout-minutes` (a job calling a reusable workflow cannot take one);
   * a skill (skills/*/SKILL.md) whose `name` is missing or differs from its folder, whose
     `description` is empty, or whose description has no TRIGGER clause (exceptions: EXEMPT);
   * a `notion:` URL that scripts/sync-notion.py cannot map to a 32-character page id, or
@@ -90,7 +90,8 @@ def check_workflow(path: Path, label: str) -> list[str]:
         if job:
             current = job.group(1)
             jobs[current] = False
-        elif current and re.match(r"    timeout-minutes:", line):
+        elif current and re.match(r"    (timeout-minutes|uses):", line):
+            # GitHub rejects timeout-minutes on a job that calls a reusable workflow
             jobs[current] = True
     for job_id, has_timeout in jobs.items():
         if not has_timeout:
