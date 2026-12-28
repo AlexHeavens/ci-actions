@@ -2,4 +2,4 @@
 actionlint-py==1.7.12.25
 shellcheck-py==0.11.0.1
 ruff==0.17.7
-mypy==2.4.1
+mypy==2.5.0
